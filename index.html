@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creamy Creations - Ice Cream, Desserts &amp; Milkshakes</title>
+    <title>Lumorah Studio - Beauty Salon, Hair, Braids, Wigs &amp; Lashes in Midrand</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .serif-font { font-family: 'Playfair Display', serif; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #0b0b0b;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
         /* Background video switcher setup */
         .video-bg {
             position: absolute;
@@ -30,20 +36,37 @@
         /* Page views management */
         .page-view { display: none; }
         .page-view.active-view { display: block; }
+        /* Refined gold accents */
+        .gold-accent {
+            color: #b88d36;
+        }
+        .gold-border {
+            border-color: #d4af5a;
+        }
+        .gold-btn {
+            background-color: #c59b3c;
+            color: #ffffff;
+        }
+        .gold-btn:hover {
+            background-color: #ab832c;
+        }
     </style>
 </head>
-<body class="bg-pink-100 text-gray-900 overflow-x-hidden">
+<body class="bg-white text-neutral-950 overflow-x-hidden antialiased selection:bg-[#d4af5a]/25 selection:text-black">
 
-    <header class="border-b border-gray-200 py-4 px-6 flex justify-between items-center sticky top-0 bg-pink-100 z-50">
-        <div class="text-xl font-bold tracking-widest serif-font uppercase cursor-pointer" onclick="switchPage('home')">Creamy Creations</div>
-        <div class="hidden md:flex space-x-6 text-sm font-medium">
-            <span class="cursor-pointer hover:underline" onclick="switchPage('home')">Home</span>
-            <span class="cursor-pointer hover:underline" onclick="navigateToBooking()">Order / Enquire</span>
+    <header class="border-b border-[#d4af5a]/40 py-5 px-6 md:px-10 flex flex-wrap justify-between items-center gap-4 sticky top-0 bg-white/95 backdrop-blur-xs z-50">
+        <div class="text-xl md:text-2xl font-bold tracking-widest serif-font uppercase cursor-pointer text-black flex items-center gap-2.5" onclick="switchPage('home')">
+            <span class="w-2 h-2 rounded-full bg-[#c59b3c] inline-block"></span>
+            <span>Lumorah Studio</span>
         </div>
-        <div class="flex items-center space-x-2">
-            <div class="relative flex items-center">
-                <input type="text" id="searchInput" onkeyup="handleSearch(event)" placeholder="Search treats..." class="border border-gray-300 rounded-full px-3 py-1 text-xs focus:outline-none focus:border-black bg-white w-32 md:w-48">
-                <button onclick="executeSearch()" class="absolute right-2 text-gray-500 hover:text-black">
+        <nav class="flex items-center space-x-6 md:space-x-8 text-xs md:text-sm font-medium tracking-wide text-neutral-900">
+            <span class="cursor-pointer hover:text-[#b88d36] transition py-1" onclick="switchPage('home')">Home</span>
+            <span class="cursor-pointer hover:text-[#b88d36] transition py-1" onclick="navigateToBooking()">Order / Enquire</span>
+        </nav>
+        <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+            <div class="relative flex items-center w-full sm:w-auto">
+                <input type="text" id="searchInput" onkeyup="handleSearch(event)" placeholder="Search services..." class="border border-[#d4af5a]/60 rounded-full pl-4 pr-9 py-2 text-xs focus:outline-none focus:border-[#b88d36] bg-white text-black w-full sm:w-48 md:w-56 transition">
+                <button onclick="executeSearch()" class="absolute right-3 text-neutral-600 hover:text-[#b88d36] transition cursor-pointer" aria-label="Search">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
@@ -53,7 +76,7 @@
     </header>
 
     <main id="home-view" class="page-view active-view">
-        <section class="relative py-24 px-8 md:px-16 flex flex-col-reverse md:flex-row items-center justify-between min-h-[550px] overflow-hidden bg-black text-white">
+        <section class="relative py-24 md:py-32 px-6 md:px-14 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 min-h-[580px] overflow-hidden bg-black text-white border-b border-[#d4af5a]/40">
             <video class="video-bg active" autoplay loop muted playsinline>
                 <source src="video01.mp4" type="video/mp4">
             </video>
@@ -64,188 +87,238 @@
                 <source src="video03.mp4" type="video/mp4">
             </video>
 
-            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <div class="absolute inset-0 bg-black/60 z-10"></div>
 
-            <div class="max-w-xl space-y-6 relative z-20 mt-8 md:mt-0">
-                <h1 class="text-4xl md:text-6xl font-light serif-font leading-tight">
-                    Sweet Treats, Creamy Tubs &amp;<br><span class="italic">Ice Cream Towers</span>
+            <div class="max-w-2xl space-y-7 relative z-20 text-center lg:text-left">
+                <p class="text-xs uppercase tracking-[0.25em] text-[#e2be6a] font-semibold">Lumorah Studio &bull; Midrand</p>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-light serif-font leading-tight text-white">
+                    Where Beauty Meets Glow<br><span class="italic text-[#e2be6a]">in Midrand</span>
                 </h1>
-                <p class="text-gray-200 text-sm md:text-base">
-                    Local ice cream, desserts, and milkshakes — Mini Cones, Unicones, Ice Cream Cups, Creamy Tubs, and Milkshakes in Mhluzi, Middelburg.
+                <p class="text-neutral-200 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Braids, wigs, restorative hair treatments, lashes, and combo packages — welcoming both bookings and walk-ins at WorkPods Midrand.
                 </p>
-                <div class="space-y-4">
-                    <button onclick="navigateToBooking()" class="bg-white text-black text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-gray-200 transition font-semibold">
-                        Order / Enquire Now
-                    </button>
-                    <p class="text-xs tracking-wider font-semibold block pt-2">Contact for orders: <a href="tel:0699054624" class="underline">069 905 4624</a></p>
+                <div class="space-y-5 pt-2">
+                    <div class="flex justify-center lg:justify-start">
+                        <button onclick="navigateToBooking()" class="gold-btn text-xs uppercase tracking-widest px-8 py-3.5 rounded-full transition font-semibold shadow-md cursor-pointer">
+                            Book / Enquire Now
+                        </button>
+                    </div>
+                    <p class="text-xs sm:text-sm tracking-wider font-medium text-neutral-100">
+                        Contact for bookings &amp; enquiries: <a href="tel:0767844505" class="underline decoration-[#d4af5a] text-[#e2be6a] hover:text-white transition font-semibold">076 784 4505</a>
+                    </p>
                 </div>
             </div>
-            <div class="w-full md:w-1/2 flex justify-center relative z-20">
-                <img src="logo.jpg" alt="Creamy Creations Logo" class="w-72 h-72 object-cover rounded-full border border-white/20 shadow-xl">
+            <div class="w-full lg:w-5/12 flex justify-center relative z-20">
+                <div class="p-2 rounded-full border border-[#d4af5a]/70 bg-black/50 shadow-2xl">
+                    <img src="logo.jpg" alt="Lumorah Studio Logo" class="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover rounded-full border border-[#d4af5a]/40">
+                </div>
             </div>
         </section>
 
-        <section id="services-section" class="py-12 px-6 max-w-7xl mx-auto">
+        <section id="services-section" class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto">
+            <div class="mb-12 pb-6 border-b border-[#d4af5a]/35 max-w-3xl">
+                <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold mb-2">Service Menu</p>
+                <h2 class="text-3xl md:text-4xl font-light serif-font text-black mb-3">Our Services and Pricing</h2>
+                <p class="text-neutral-600 text-sm md:text-base leading-relaxed">
+                    Healthy Hair Happy You — transparent pricing across braids, wigs, treatments, lashes, and the Lumora Combo.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <div class="bg-black text-white p-6 flex flex-col justify-between rounded-xl border border-[#d4af5a]/50 min-h-[420px] shadow-sm">
+                    <div class="space-y-3 mb-6">
+                        <span class="text-[11px] uppercase tracking-widest text-[#e2be6a] font-semibold block">Midrand Studio</span>
+                        <h3 class="font-semibold text-xl leading-snug serif-font text-white">Braids, Wigs, Hair Treatments &amp; Lashes in Midrand.</h3>
+                    </div>
+                    <img src="image02.jpg" alt="Our Services Showcase 1" class="w-full h-56 object-cover rounded-lg border border-[#d4af5a]/30 searchable-item">
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs searchable-item">
+                    <img src="image03.jpg" alt="Our Services Showcase 2" class="w-full h-60 object-cover border-b border-[#d4af5a]/25">
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                        <div>
+                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-2">Knotless, Cornrows &amp; Tribal Braids</p>
+                            <p class="text-sm text-neutral-700 leading-relaxed">Knotless: Bra-Length (R650), Knotless Braids (R750), Bra-Length Boho (R750), Passion Twist (From R800), Knotless Boho (R850), French Knotless (R900), Jumbo Knotless (R950), French Knotless Boho (R1,050). Cornrows: Straight Back (R420), Straight Up (R500), Lemonade Short (R550), Lemonade Waist (R650). Tribal: Sideway Tribal (R650), Tribal Braids (R700), Fulani Braids (R750), Tribal French (R800).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs searchable-item">
+                    <img src="image04.jpg" alt="Our Services Showcase 3" class="w-full h-60 object-cover border-b border-[#d4af5a]/25">
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                        <div>
+                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-2">Wigs &amp; Hair Treatments</p>
+                            <p class="text-sm text-neutral-700 leading-relaxed">Wigs: Customization (R250), Wig Styling (From R250), Wig Installation (R300), Wig Wash &amp; Style (From R350). Treatments: Wash &amp; Blow Dry (R100), Deep Conditioning Treatment (R200), Protein Treatment (R300).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs searchable-item">
+                    <img src="image05.jpg" alt="Our Services Showcase 4" class="w-full h-60 object-cover border-b border-[#d4af5a]/25">
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                        <div>
+                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-2">Lashes &amp; Lumora Combo</p>
+                            <p class="text-sm text-neutral-700 leading-relaxed">Lashes: Clusters (R250), Clusters Volume (R300), Classic Set (R400 / Refill R250), Hybrid Set (R500 / Refill R350), Volume Set (R600 / Refill R450). Lumora Combo (R700): classic individual lashes, plain small nails in any shape, and pedicure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
             <div class="mb-8">
-                <h2 class="text-2xl font-light serif-font mb-2">Our Menu and Signatures</h2>
-                <p class="text-gray-500 text-sm">Please read the menu carefully and with understanding. Orders take approximately 8–10 minutes to prepare.</p>
+                <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold mb-2">Style &amp; Shade Palette</p>
+                <h2 class="text-2xl md:text-3xl font-semibold serif-font text-black">Signature Styles &amp; Beauty Offerings</h2>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div class="bg-pink-200 p-4 flex flex-col justify-between rounded-lg min-h-[350px]">
-                    <h3 class="font-bold text-lg mb-2 serif-font">Mini Cones, Unicones &amp; Milkshakes made fresh to order.</h3>
-                    <img src="image02.jpg" alt="Our Menu Showcase 1" class="w-full h-52 object-cover rounded shadow-xs searchable-item">
-                </div>
-                <div class="bg-pink-50 rounded-lg overflow-hidden border border-gray-100 flex flex-col searchable-item">
-                    <img src="image03.jpg" alt="Our Menu Showcase 2" class="w-full h-64 object-cover">
-                    <div class="p-4 flex-grow flex flex-col justify-between">
-                        <p class="text-xs text-pink-600 font-bold uppercase tracking-widest mb-1">Mini Cones &amp; Ice Cream Towers</p>
-                        <p class="text-sm text-gray-600">Mini Cones: Oreo (R16), Choc-Chip (R14), Bubblegum (R14), Simply Vanilla (R14). Towers: Oreo (R45), Choc-Chip (R45), Bluepink (R40), Simply Vanilla (R40).</p>
-                    </div>
-                </div>
-                <div class="bg-pink-50 rounded-lg overflow-hidden border border-gray-100 flex flex-col searchable-item">
-                    <img src="image04.jpg" alt="Our Menu Showcase 3" class="w-full h-64 object-cover">
-                    <div class="p-4 flex-grow flex flex-col justify-between">
-                        <p class="text-xs text-pink-600 font-bold uppercase tracking-widest mb-1">Ice Cream Cups &amp; Unicones</p>
-                        <p class="text-sm text-gray-600">Cups: The Real Oreo (R75), Choc-Chip (R70), Simply Vanilla (R70), Yummy Bubblegum (R70). Unicones: Oreo (R55), Choc-Chip For Real / Fairy Dairy Vanilla (R50), Yummy Bubblegum (R55).</p>
-                    </div>
-                </div>
-                <div class="bg-pink-50 rounded-lg overflow-hidden border border-gray-100 flex flex-col searchable-item">
-                    <img src="image05.jpg" alt="Our Menu Showcase 4" class="w-full h-64 object-cover">
-                    <div class="p-4 flex-grow flex flex-col justify-between">
-                        <p class="text-xs text-pink-600 font-bold uppercase tracking-widest mb-1">Creamy Tubs &amp; Milkshakes</p>
-                        <p class="text-sm text-gray-600">Tubs: The Greatest Oreo (R95), Choc-Alot For Real / Fairy Dairy Vanilla (R90), Yummy Bubblegum (R90). Milkshakes: Just Vanilla / Oreo (R55), Yummy Bubblegum (R60).</p>
-                    </div>
-                </div>
+            <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-2 p-4 bg-white border border-[#d4af5a]/40 rounded-xl">
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #E2725B;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #D21F3C;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #FF69B4;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #FFB6C1;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #E0115F;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #DA70D6;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #8A2BE2;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #98FF98;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #008080;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #4682B4;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #FFFDD0;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #C0C0C0;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #F4A460;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #8B0000;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #C71585;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #FFC0CB;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #FF1493;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #BA55D3;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #4B0082;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #AFEEEE;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #20B2AA;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #B0C4DE;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #F5F5DC;"></div>
+                <div class="aspect-square rounded-xs border border-black/10" style="background-color: #E6E6FA;"></div>
             </div>
-        </section>
-
-        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
-            <h2 class="text-xl font-semibold mb-6 serif-font">Flavours We Have To Offer</h2>
-            <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1">
-                <div class="aspect-square" style="background-color: #E2725B;"></div>
-                <div class="aspect-square" style="background-color: #D21F3C;"></div>
-                <div class="aspect-square" style="background-color: #FF69B4;"></div>
-                <div class="aspect-square" style="background-color: #FFB6C1;"></div>
-                <div class="aspect-square" style="background-color: #E0115F;"></div>
-                <div class="aspect-square" style="background-color: #DA70D6;"></div>
-                <div class="aspect-square" style="background-color: #8A2BE2;"></div>
-                <div class="aspect-square" style="background-color: #98FF98;"></div>
-                <div class="aspect-square" style="background-color: #008080;"></div>
-                <div class="aspect-square" style="background-color: #4682B4;"></div>
-                <div class="aspect-square" style="background-color: #FFFDD0;"></div>
-                <div class="aspect-square" style="background-color: #C0C0C0;"></div>
-                <div class="aspect-square" style="background-color: #F4A460;"></div>
-                <div class="aspect-square" style="background-color: #8B0000;"></div>
-                <div class="aspect-square" style="background-color: #C71585;"></div>
-                <div class="aspect-square" style="background-color: #FFC0CB;"></div>
-                <div class="aspect-square" style="background-color: #FF1493;"></div>
-                <div class="aspect-square" style="background-color: #BA55D3;"></div>
-                <div class="aspect-square" style="background-color: #4B0082;"></div>
-                <div class="aspect-square" style="background-color: #AFEEEE;"></div>
-                <div class="aspect-square" style="background-color: #20B2AA;"></div>
-                <div class="aspect-square" style="background-color: #B0C4DE;"></div>
-                <div class="aspect-square" style="background-color: #F5F5DC;"></div>
-                <div class="aspect-square" style="background-color: #E6E6FA;"></div>
-            </div>
-            <div class="text-center mt-4">
-                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Oreo, Choc-Chip, Choc-Alot For Real, Fairy Dairy Vanilla, Simply Vanilla, Bubblegum &amp; Bluepink</p>
+            <div class="text-center mt-6">
+                <p class="text-xs font-semibold uppercase tracking-widest gold-accent">Knotless Braids, Cornrows, Tribal Braids, Wigs &amp; Installations, Hair Treatments, Lashes &amp; Lumora Combo</p>
             </div>
         </section>
 
-        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
-            <h2 class="text-2xl font-light serif-font mb-2">Birthday Offer &amp; Favourite Formats</h2>
-            <p class="text-gray-500 text-sm mb-6">Free cupcake or milkshake on your birthday with an ID card and a preorder made two days before your birthday.</p>
+        <section class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
+            <div class="mb-10 max-w-3xl">
+                <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold mb-2">Highlights</p>
+                <h2 class="text-3xl md:text-4xl font-light serif-font text-black mb-3">Combos, Specials &amp; Core Categories</h2>
+                <p class="text-neutral-600 text-sm md:text-base leading-relaxed">
+                    Lumora Combo (R700) featuring classic individual lashes, plain small nails in any shape, and a pedicure, plus walk-ins and bookings welcome.
+                </p>
+            </div>
             
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="space-y-2 searchable-item">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
                     <img src="image06.jpg" alt="Art Showcase 1" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm">Ice Cream Towers</h4>
+                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Braids &amp; Twists</h4>
                 </div>
-                <div class="space-y-2 searchable-item">
+                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
                     <img src="image07.jpg" alt="Art Showcase 2" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm">Unicones</h4>
+                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Wigs &amp; Installations</h4>
                 </div>
-                <div class="space-y-2 searchable-item">
+                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
                     <img src="image08.jpg" alt="Art Showcase 3" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm">Creamy Tubs</h4>
+                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Hair Treatments</h4>
                 </div>
-                <div class="space-y-2 searchable-item">
+                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
                     <img src="image09.jpg" alt="Art Showcase 4" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm">Milkshakes</h4>
+                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Lashes &amp; Lumora Combo</h4>
                 </div>
             </div>
         </section>
 
-        <section id="booking-section" class="py-12 px-6 max-w-3xl mx-auto border-t border-gray-100">
-            <div class="flex justify-center space-x-4 mb-6">
-                <button onclick="openModal('policyModal')" style="background-color: #d75aed;" class="text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full font-semibold hover:opacity-90 transition cursor-pointer">
+        <section id="booking-section" class="py-20 md:py-24 px-6 max-w-3xl mx-auto border-t border-[#d4af5a]/35">
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="openModal('policyModal')" class="gold-btn text-xs uppercase tracking-widest px-7 py-3.5 rounded-full font-semibold transition cursor-pointer shadow-xs">
                     Policy
                 </button>
-                <button onclick="openModal('priceListModal')" style="background-color: #d75aed;" class="text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full font-semibold hover:opacity-90 transition cursor-pointer">
+                <button onclick="openModal('priceListModal')" class="bg-black text-white border border-[#d4af5a] hover:bg-neutral-900 text-xs uppercase tracking-widest px-7 py-3.5 rounded-full font-semibold transition cursor-pointer shadow-xs">
                     Price List
                 </button>
             </div>
-            <div class="bg-pink-50 p-8 rounded-xl border border-gray-200 shadow-xs">
-                <div class="text-center mb-6">
-                    <h2 class="text-2xl font-semibold serif-font mb-2">Instant Order &amp; Enquiry Panel</h2>
-                    <p class="text-xs uppercase tracking-widest text-gray-500">Select details below to generate your order or enquiry request (No urgent orders; no calls/texts after 19:00 PM)</p>
+            <div class="bg-white p-8 sm:p-10 rounded-2xl border border-[#d4af5a]/60 shadow-sm">
+                <div class="text-center mb-8 space-y-2">
+                    <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold">Reservations &amp; Walk-Ins</p>
+                    <h2 class="text-2xl sm:text-3xl font-semibold serif-font text-black">Instant Booking &amp; Enquiry Panel</h2>
+                    <p class="text-xs uppercase tracking-wider text-neutral-600 leading-relaxed">Select details below to generate your booking or enquiry request (Walk-ins &amp; bookings welcome)</p>
                 </div>
-                <form id="appointmentForm" class="space-y-4" onsubmit="sendAppointmentWhatsApp(event)">
+                <form id="appointmentForm" class="space-y-5" onsubmit="sendAppointmentWhatsApp(event)">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Full Name</label>
-                        <input type="text" id="appt_name" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Your Full Name</label>
+                        <input type="text" id="appt_name" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Contact Number</label>
-                        <input type="tel" id="appt_phone" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Your Contact Number</label>
+                        <input type="tel" id="appt_phone" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Menu Item / Enquiry Type</label>
-                        <select id="appt_type" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
-                            <option value="">-- Choose Menu Item or Enquiry --</option>
-                            <option value="Mini Cone - Oreo (R16)">Mini Cone - Oreo (R16)</option>
-                            <option value="Mini Cone - Choc-Chip / Bubblegum / Simply Vanilla (R14)">Mini Cone - Choc-Chip / Bubblegum / Simply Vanilla (R14)</option>
-                            <option value="Ice Cream Tower - Oreo / Choc-Chip (R45)">Ice Cream Tower - Oreo / Choc-Chip (R45)</option>
-                            <option value="Ice Cream Tower - Bluepink / Simply Vanilla (R40)">Ice Cream Tower - Bluepink / Simply Vanilla (R40)</option>
-                            <option value="Ice Cream Cup - The Real Oreo (R75)">Ice Cream Cup - The Real Oreo (R75)</option>
-                            <option value="Ice Cream Cup - Choc-Chip / Simply Vanilla / Yummy Bubblegum (R70)">Ice Cream Cup - Choc-Chip / Simply Vanilla / Yummy Bubblegum (R70)</option>
-                            <option value="Unicone - Oreo / Yummy Bubblegum (R55)">Unicone - Oreo / Yummy Bubblegum (R55)</option>
-                            <option value="Unicone - Choc-Chip For Real / Fairy Dairy Vanilla (R50)">Unicone - Choc-Chip For Real / Fairy Dairy Vanilla (R50)</option>
-                            <option value="Creamy Tub - The Greatest Oreo (R95)">Creamy Tub - The Greatest Oreo (R95)</option>
-                            <option value="Creamy Tub - Choc-Alot For Real / Fairy Dairy Vanilla / Yummy Bubblegum (R90)">Creamy Tub - Choc-Alot For Real / Fairy Dairy Vanilla / Yummy Bubblegum (R90)</option>
-                            <option value="Milkshake - Just Vanilla / Oreo (R55) or Yummy Bubblegum (R60)">Milkshake - Just Vanilla / Oreo (R55) or Yummy Bubblegum (R60)</option>
-                            <option value="Birthday Preorder (2 Days Ahead + ID Card)">Birthday Preorder (2 Days Ahead + ID Card)</option>
-                            <option value="General Enquiry / Experience Feedback">General Enquiry / Experience Feedback</option>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Service / Combo / Enquiry Type</label>
+                        <select id="appt_type" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
+                            <option value="">-- Choose Service, Combo or Enquiry --</option>
+                            <option value="Knotless Braids (R750)">Knotless Braids (R750)</option>
+                            <option value="Knotless Boho (R850)">Knotless Boho (R850)</option>
+                            <option value="French Knotless (R900)">French Knotless (R900)</option>
+                            <option value="French Knotless Boho (R1,050)">French Knotless Boho (R1,050)</option>
+                            <option value="Bra-Length Knotless (R650)">Bra-Length Knotless (R650)</option>
+                            <option value="Bra-Length Boho (R750)">Bra-Length Boho (R750)</option>
+                            <option value="Jumbo Knotless (R950)">Jumbo Knotless (R950)</option>
+                            <option value="Passion Twist (From R800)">Passion Twist (From R800)</option>
+                            <option value="Cornrows - Straight Back (R420)">Cornrows - Straight Back (R420)</option>
+                            <option value="Cornrows - Straight Up (R500)">Cornrows - Straight Up (R500)</option>
+                            <option value="Cornrows - Lemonade Braids Waist (R650)">Cornrows - Lemonade Braids Waist (R650)</option>
+                            <option value="Cornrows - Lemonade Short (R550)">Cornrows - Lemonade Short (R550)</option>
+                            <option value="Tribal Braids (R700)">Tribal Braids (R700)</option>
+                            <option value="Tribal French Braids (R800)">Tribal French Braids (R800)</option>
+                            <option value="Sideway Tribal Braids (R650)">Sideway Tribal Braids (R650)</option>
+                            <option value="Fulani Braids (R750)">Fulani Braids (R750)</option>
+                            <option value="Wig Installation (R300)">Wig Installation (R300)</option>
+                            <option value="Wig Styling (From R250)">Wig Styling (From R250)</option>
+                            <option value="Wig Wash &amp; Style (From R350)">Wig Wash &amp; Style (From R350)</option>
+                            <option value="Customization (R250)">Customization (R250)</option>
+                            <option value="Wash &amp; Blow Dry (R100)">Wash &amp; Blow Dry (R100)</option>
+                            <option value="Deep Conditioning Treatment (R200)">Deep Conditioning Treatment (R200)</option>
+                            <option value="Protein Treatment (R300)">Protein Treatment (R300)</option>
+                            <option value="Clusters (R250) / Clusters Volume (R300)">Clusters (R250) / Clusters Volume (R300)</option>
+                            <option value="Classic Set (R400 / Refill R250)">Classic Set (R400 / Refill R250)</option>
+                            <option value="Hybrid Set (R500 / Refill R350)">Hybrid Set (R500 / Refill R350)</option>
+                            <option value="Volume Set (R600 / Refill R450)">Volume Set (R600 / Refill R450)</option>
+                            <option value="Lumora Combo (R700 - Lashes, Plain Small Nails, Pedicure)">Lumora Combo (R700 - Lashes, Plain Small Nails, Pedicure)</option>
+                            <option value="General Enquiry / Walk-In or Special">General Enquiry / Walk-In or Special</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Preferred Day and Time Note</label>
-                        <input type="text" id="appt_time" placeholder="e.g. Before 19:00 PM (8–10 min prep; no urgent orders)" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Preferred Day, Time or Walk-In Note</label>
+                        <input type="text" id="appt_time" placeholder="e.g. Preferred date/time or walk-in enquiry" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
                     </div>
-                    <button type="submit" class="w-full bg-black text-white text-xs uppercase tracking-widest py-3 rounded hover:bg-gray-800 transition font-semibold">
-                        submit
-                    </button>
+                    <div class="pt-2">
+                        <button type="submit" class="w-full gold-btn text-xs uppercase tracking-widest py-4 rounded-lg transition font-semibold shadow-xs cursor-pointer">
+                            submit
+                        </button>
+                    </div>
                 </form>
             </div>
         </section>
     </main>
 
-    <section class="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-            <div>
-                <h2 class="text-3xl font-light serif-font mb-2">Social Spotlight</h2>
-                <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Follow Creamy Creations on Instagram</p>
-                <div class="flex items-center space-x-4 mt-2">
-                    <a href="https://www.instagram.com/creamycreationsbysihle/" target="_blank" class="inline-block">
+    <section class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
+            <div class="space-y-4">
+                <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold">Community</p>
+                <h2 class="text-3xl md:text-4xl font-light serif-font text-black">Social Spotlight</h2>
+                <p class="text-xs uppercase tracking-widest text-neutral-600 leading-relaxed">Follow Lumorah Studio (@lumorahstudio_sa)</p>
+                <div class="flex items-center space-x-5 pt-3">
+                    <a href="https://www.instagram.com/lumorahstudio_sa/" target="_blank" class="inline-block">
                         <div class="group relative inline-block">
-                          <button class="focus:outline-none cursor-pointer">
+                          <button class="focus:outline-none cursor-pointer text-black hover:text-[#b88d36] transition">
                             <svg
                               viewBox="0 0 16 16"
-                              class="bi bi-instagram transform transition-transform duration-300 hover:scale-125 hover:text-pink-600"
+                              class="bi bi-instagram transform transition-transform duration-300 hover:scale-110"
                               fill="currentColor"
-                              height="40"
-                              width="40"
+                              height="36"
+                              width="36"
                               xmlns="http://www.w3.org/2000/svg"
                             >
                               <path
@@ -253,19 +326,19 @@
                               ></path>
                             </svg>
                           </button>
-                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">Instagram</span>
+                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-black border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">Instagram</span>
                         </div>
                     </a>
 
-                    <a href="https://www.tiktok.com/@karabobeautyy" target="_blank" class="inline-block">
+                    <a href="https://www.tiktok.com/@lumorahstudio_sa" target="_blank" class="inline-block">
                         <div class="group relative inline-block">
-                          <button class="focus:outline-none cursor-pointer">
+                          <button class="focus:outline-none cursor-pointer text-black hover:text-[#b88d36] transition">
                             <svg
                               viewBox="0 0 16 16"
-                              class="bi bi-tiktok transform transition-transform duration-300 hover:scale-125 hover:text-black"
+                              class="bi bi-tiktok transform transition-transform duration-300 hover:scale-110"
                               fill="currentColor"
-                              height="40"
-                              width="40"
+                              height="36"
+                              width="36"
                               xmlns="http://www.w3.org/2000/svg"
                             >
                               <path
@@ -273,19 +346,19 @@
                               ></path>
                             </svg>
                           </button>
-                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">TikTok</span>
+                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-black border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">TikTok</span>
                         </div>
                     </a>
 
-                    <a href="tel:0699054624" class="inline-block">
+                    <a href="tel:0767844505" class="inline-block">
                         <div class="group relative inline-block">
-                          <button class="focus:outline-none cursor-pointer">
+                          <button class="focus:outline-none cursor-pointer text-black hover:text-[#b88d36] transition">
                             <svg
                               viewBox="0 0 16 16"
-                              class="bi bi-whatsapp transform transition-transform duration-300 hover:scale-125 hover:text-green-600"
+                              class="bi bi-whatsapp transform transition-transform duration-300 hover:scale-110"
                               fill="currentColor"
-                              height="40"
-                              width="40"
+                              height="36"
+                              width="36"
                               xmlns="http://www.w3.org/2000/svg"
                             >
                               <path
@@ -293,52 +366,51 @@
                               ></path>
                             </svg>
                           </button>
-                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">Call / Contact</span>
+                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-black border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">Call / Contact</span>
                         </div>
                     </a>
                 </div>
             </div>
-            <div class="md:col-span-2 grid grid-cols-3 gap-2">
-                <img src="image12.jpg" alt="Spotlight Content 1" class="w-full aspect-square object-cover rounded">
-                <img src="image13.jpg" alt="Spotlight Content 2" class="w-full aspect-square object-cover rounded">
-                <img src="image14.jpg" alt="Spotlight Content 3" class="w-full aspect-square object-cover rounded">
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <img src="image12.jpg" alt="Spotlight Content 1" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
+                <img src="image13.jpg" alt="Spotlight Content 2" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
+                <img src="image14.jpg" alt="Spotlight Content 3" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
             </div>
         </div>
     </section>
 
-    <section class="bg-pink-200 py-12 px-6 border-t border-gray-200">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="space-y-6">
+    <section class="bg-white py-20 md:py-24 px-6 md:px-10 border-t border-[#d4af5a]/40">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+            <div class="space-y-8 bg-white p-8 rounded-2xl border border-[#d4af5a]/50">
                 <div>
-                    <h3 class="font-bold text-sm uppercase tracking-wider mb-3 serif-font">Our Location</h3>
-                    <p class="text-sm text-gray-700">
-                        Mhluzi | Kgame Crs Ext 1 ; 3328, Middelburg, Mpumalanga, South Africa
+                    <h3 class="font-bold text-xs uppercase tracking-widest mb-2 serif-font gold-accent">Our Location</h3>
+                    <p class="text-sm text-neutral-800 leading-relaxed">
+                        WorkPods Midrand, Unit / Shop F5, 12 Swart Drive, President Park AH, Midrand, Gauteng, South Africa
                     </p>
                 </div>
                 <div>
-                    <h3 class="font-bold text-sm uppercase tracking-wider mb-3 serif-font">Working Hours &amp; Communication</h3>
-                    <p class="text-sm text-gray-700">
-                        No calls or texts answered after 19:00 PM; please respect business working hours and communicate respectfully. Exact daily operating days and opening/closing hours to be confirmed.
+                    <h3 class="font-bold text-xs uppercase tracking-widest mb-2 serif-font gold-accent">Walk-Ins, Bookings &amp; Hours</h3>
+                    <p class="text-sm text-neutral-800 leading-relaxed">
+                        Welcomes both walk-in clients and booked appointments. Daily operating hours to be confirmed.
                     </p>
                 </div>
                 <div>
-                    <h3 class="font-bold text-sm uppercase tracking-wider mb-3 serif-font">Order Guidelines &amp; Birthday Offer</h3>
-                    <ul class="text-sm text-gray-700 space-y-1.5">
-                        <li><span class="font-semibold">Preparation Time:</span> Takes approximately 8–10 minutes to make an order.</li>
-                        <li><span class="font-semibold">Urgent Orders:</span> No urgent orders are accepted.</li>
-                        <li><span class="font-semibold">Menu Reading:</span> Please do not be hasty when reading the menu and read with understanding.</li>
-                        <li><span class="font-semibold">Birthday Offer:</span> Free cupcake or milkshake on your birthday when bringing an ID card, provided you preorder two days before your birthday.</li>
-                        <li><span class="font-semibold">Feedback:</span> Customers are encouraged to share feedback on their experience with Creamy Creations.</li>
+                    <h3 class="font-bold text-xs uppercase tracking-widest mb-3 serif-font gold-accent">About Lumorah Studio &amp; Combos</h3>
+                    <ul class="text-sm text-neutral-800 space-y-2.5 leading-relaxed">
+                        <li><span class="font-semibold text-black">Brand Promise:</span> Where Beauty Meets Glow &amp; Healthy Hair Happy You.</li>
+                        <li><span class="font-semibold text-black">Services:</span> Knotless braids, cornrows, tribal braids, wig installations, styling &amp; wash/style, hair treatments, and lashes.</li>
+                        <li><span class="font-semibold text-black">Lumora Combo (R700):</span> Classic individual lashes, plain small nails in any shape, and pedicure.</li>
+                        <li><span class="font-semibold text-black">Specials:</span> Ongoing "Lumora Family" special promotional copy referenced in social materials.</li>
                     </ul>
                 </div>
-                <div>
-                    <h3 class="font-bold text-sm uppercase tracking-wider mb-2 serif-font">Orders &amp; Enquiries</h3>
-                    <p class="text-sm font-semibold text-rose-600"><a href="tel:0699054624" class="hover:underline">Phone: 069 905 4624</a></p>
+                <div class="pt-2 border-t border-[#d4af5a]/30">
+                    <h3 class="font-bold text-xs uppercase tracking-widest mb-2 serif-font gold-accent">Bookings &amp; Enquiries</h3>
+                    <p class="text-sm font-semibold text-black"><a href="tel:0767844505" class="hover:text-[#b88d36] underline decoration-[#d4af5a] transition">Phone: 076 784 4505</a></p>
                 </div>
             </div>
-            <div class="w-full h-64 md:h-full min-h-[280px] rounded-lg overflow-hidden shadow-xs border border-gray-200">
+            <div class="w-full h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden shadow-xs border border-[#d4af5a]/60">
                 <iframe 
-                    src="https://maps.google.com/maps?q=Kgame%20Crs%20Ext%201%20Mhluzi%20Middelburg%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    src="https://maps.google.com/maps?q=WorkPods%20Midrand%2012%20Swart%20Drive%20President%20Park%20AH%20Midrand%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                     width="100%" 
                     height="100%" 
                     style="border:0;" 
@@ -350,53 +422,52 @@
         </div>
     </section>
 
-    <footer class="bg-pink-100 border-t border-gray-200 py-12 px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <h3 class="font-bold text-sm uppercase tracking-wider mb-4">Contact Gateway</h3>
-                <p class="text-xs text-gray-600 mb-2">For orders, preorders, enquiries, and experience feedback, contact Creamy Creations (no calls or texts after 19:00 PM):</p>
-                <p class="text-sm font-semibold text-gray-800 mb-4"><a href="tel:0699054624" class="hover:underline">069 905 4624</a></p>
+    <footer class="bg-white border-t border-[#d4af5a]/45 py-16 px-6 md:px-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-widest gold-accent">Contact Gateway</h3>
+                <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">For bookings, walk-in enquiries, and combo requests, contact Lumorah Studio:</p>
+                <p class="text-sm font-semibold text-black pt-1"><a href="tel:0767844505" class="hover:text-[#b88d36] underline decoration-[#d4af5a] transition">076 784 4505</a></p>
             </div>
-            <div class="grid grid-cols-2 gap-4 col-span-2 md:pl-12">
-                <div>
-                    <h4 class="font-semibold text-xs uppercase mb-3">Creamy Creations</h4>
-                    <ul class="text-xs text-gray-500 space-y-2">
-                        <li><a href="https://www.instagram.com/creamycreationsbysihle/" target="_blank" class="hover:underline">Instagram (@creamycreationsbysihle / creamycreationsbysihlee)</a></li>
-                        <li><a href="tel:0699054624" class="hover:underline">Orders &amp; Enquiries: 069 905 4624</a></li>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:col-span-2 md:pl-8">
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-xs uppercase tracking-widest gold-accent">Lumorah Studio</h4>
+                    <ul class="text-xs sm:text-sm text-neutral-700 space-y-2.5">
+                        <li><a href="https://www.instagram.com/lumorahstudio_sa/" target="_blank" class="hover:text-[#b88d36] hover:underline transition">Social Handle: @lumorahstudio_sa</a></li>
+                        <li><a href="tel:0767844505" class="hover:text-[#b88d36] hover:underline transition">Bookings &amp; Enquiries: 076 784 4505</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h4 class="font-semibold text-xs uppercase mb-3">Information</h4>
-                    <p class="text-xs text-gray-500 leading-relaxed">
-                        Mhluzi | Kgame Crs Ext 1 ; 3328, Middelburg, South Africa.<br>
-                        Approx. 8–10 min prep time. No urgent orders.
-                        No calls or texts after 19:00 PM.
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-xs uppercase tracking-widest gold-accent">Information</h4>
+                    <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                        WorkPods Midrand, Unit / Shop F5, 12 Swart Drive, President Park AH, Midrand, Gauteng, South Africa.<br>
+                        Walk-ins and booked appointments welcome. Operating hours to be confirmed.
                     </p>
                 </div>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center mt-12 pt-6 border-t border-gray-200 text-xs text-gray-400">
-            <div>© 2026 Creamy Creations. All rights reserved.</div>
-            <div class="mt-2 sm:mt-0 tracking-wider text-xxs uppercase">
-                Developed by <a href="https://palexdigital.pages.dev/" target="_blank" class="underline text-gray-600 hover:text-black font-semibold">PALEXDIGITAL</a>
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 mt-14 pt-8 border-t border-[#d4af5a]/35 text-xs text-neutral-600">
+            <div>&copy; 2026 Lumorah Studio. All rights reserved.</div>
+            <div class="tracking-wider uppercase">
+                Developed by <a href="https://palexdigital.pages.dev/" target="_blank" class="underline decoration-[#d4af5a] text-black hover:text-[#b88d36] font-semibold transition">PALEXDIGITAL</a>
             </div>
         </div>
     </footer>
 
-    <div class="bg-black text-white text-center py-8 overflow-hidden select-none">
-        <span class="text-5xl md:text-[8rem] font-bold tracking-widest serif-font opacity-90 block leading-none uppercase">CREAMY CREATIONS</span>
+    <div class="bg-black text-white text-center py-10 px-4 border-t border-[#d4af5a]/50 overflow-hidden select-none">
+        <span class="text-4xl sm:text-6xl md:text-[7.5rem] font-bold tracking-widest serif-font text-[#e2be6a] opacity-95 block leading-none uppercase">LUMORAH STUDIO</span>
     </div>
 
-    <div id="policyModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="relative max-w-3xl w-full bg-white rounded-lg overflow-hidden shadow-2xl">
-            <button onclick="closeModal('policyModal')" class="absolute top-2 right-2 bg-black text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg cursor-pointer z-10">×</button>
+    <div id="policyModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full bg-white border border-[#d4af5a] rounded-xl overflow-hidden shadow-2xl">
+            <button onclick="closeModal('policyModal')" class="absolute top-3 right-3 bg-black text-[#e2be6a] border border-[#d4af5a] rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg cursor-pointer z-10 hover:bg-neutral-900 transition">&times;</button>
             <img src="policy.jpg" alt="Policy" class="w-full max-h-[85vh] object-contain mx-auto">
         </div>
     </div>
 
-    <div id="priceListModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="relative max-w-3xl w-full bg-white rounded-lg overflow-hidden shadow-2xl">
-            <button onclick="closeModal('priceListModal')" class="absolute top-2 right-2 bg-black text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg cursor-pointer z-10">×</button>
+    <div id="priceListModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full bg-white border border-[#d4af5a] rounded-xl overflow-hidden shadow-2xl">
+            <button onclick="closeModal('priceListModal')" class="absolute top-3 right-3 bg-black text-[#e2be6a] border border-[#d4af5a] rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg cursor-pointer z-10 hover:bg-neutral-900 transition">&times;</button>
             <img src="pricelist.jpg" alt="Price List" class="w-full max-h-[85vh] object-contain mx-auto">
         </div>
     </div>
@@ -453,9 +524,9 @@
             const phone = document.getElementById('appt_phone').value;
             const type = document.getElementById('appt_type').value;
             const time = document.getElementById('appt_time').value;
-            const message = `Hello Creamy Creations, my name is ${name} (${phone}).\nI would like to place an order / enquiry for: ${type}. Preferred day/time: ${time}.`;
+            const message = `Hello Lumorah Studio, my name is ${name} (${phone}).\nI would like to book / enquire for: ${type}. Preferred day/time or walk-in note: ${time}.`;
             const encodedMessage = encodeURIComponent(message);
-            window.open(`https://wa.me/27699054624?text=${encodedMessage}`, '_blank');
+            window.open(`https://wa.me/27767844505?text=${encodedMessage}`, '_blank');
         }
 
         // FULLY FUNCTIONAL SEARCH SYSTEM

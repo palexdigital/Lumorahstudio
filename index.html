@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creamy Creations - Ice Cream, Desserts &amp; Milkshakes</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        /* Background video switcher setup */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 0;
+        }
+        .video-bg.active {
+            opacity: 1;
+        }
+        /* Page views management */
+        .page-view { display: none; }
+        .page-view.active-view { display: block; }
+    </style>
+</head>
+<body class="bg-pink-100 text-gray-900 overflow-x-hidden">
+
+    <header class="border-b border-gray-200 py-4 px-6 flex justify-between items-center sticky top-0 bg-pink-100 z-50">
+        <div class="text-xl font-bold tracking-widest serif-font uppercase cursor-pointer" onclick="switchPage('home')">Creamy Creations</div>
+        <div class="hidden md:flex space-x-6 text-sm font-medium">
+            <span class="cursor-pointer hover:underline" onclick="switchPage('home')">Home</span>
+            <span class="cursor-pointer hover:underline" onclick="navigateToBooking()">Order / Enquire</span>
+        </div>
+        <div class="flex items-center space-x-2">
+            <div class="relative flex items-center">
+                <input type="text" id="searchInput" onkeyup="handleSearch(event)" placeholder="Search treats..." class="border border-gray-300 rounded-full px-3 py-1 text-xs focus:outline-none focus:border-black bg-white w-32 md:w-48">
+                <button onclick="executeSearch()" class="absolute right-2 text-gray-500 hover:text-black">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="home-view" class="page-view active-view">
+        <section class="relative py-24 px-8 md:px-16 flex flex-col-reverse md:flex-row items-center justify-between min-h-[550px] overflow-hidden bg-black text-white">
+            <video class="video-bg active" autoplay loop muted playsinline>
+                <source src="video01.mp4" type="video/mp4">
+            </video>
+            <video class="video-bg" autoplay loop muted playsinline>
+                <source src="video02.mp4" type="video/mp4">
+            </video>
+            <video class="video-bg" autoplay loop muted playsinline>
+                <source src="video03.mp4" type="video/mp4">
+            </video>
+
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+
+            <div class="max-w-xl space-y-6 relative z-20 mt-8 md:mt-0">
+                <h1 class="text-4xl md:text-6xl font-light serif-font leading-tight">
+                    Sweet Treats, Creamy Tubs &amp;<br><span class="italic">Ice Cream Towers</span>
+                </h1>
+                <p class="text-gray-200 text-sm md:text-base">
+                    Local ice cream, desserts, and milkshakes — Mini Cones, Unicones, Ice Cream Cups, Creamy Tubs, and Milkshakes in Mhluzi, Middelburg.
+                </p>
+                <div class="space-y-4">
+                    <button onclick="navigateToBooking()" class="bg-white text-black text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-gray-200 transition font-semibold">
+                        Order / Enquire Now
+                    </button>
+                    <p class="text-xs tracking-wider font-semibold block pt-2">Contact for orders: <a href="tel:0699054624" class="underline">069 905 4624</a></p>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center relative z-20">
+                <img src="logo.jpg" alt="Creamy Creations Logo" class="w-72 h-72 object-cover rounded-full border border-white/20 shadow-xl">
+            </div>
+        </section>
+
+        <section id="services-section" class="py-12 px-6 max-w-7xl mx-auto">
+            <div class="mb-8">
+                <h2 class="text-2xl font-light serif-font mb-2">Our Menu and Signatures</h2>
+                <p class="text-gray-500 text-sm">Please read the menu carefully and with understanding. Orders take approximately 8–10 minutes to prepare.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-pink-200 p-4 flex flex-col justify-between rounded-lg min-h-[350px]">
+                    <h3 class="font-bold text-lg mb-2 serif-font">Mini Cones, Unicones &amp; Milkshakes made fresh to order.</h3>
+                    <img src="image02.jpg" alt="Our Menu Showcase 1" class="w-full h-52 object-cover rounded shadow-xs searchable-item">
+                </div>
+                <div class="bg-pink-50 rounded-lg overflow-hidden border border-gray-100 flex flex-col searchable-item">
+                    <img src="image03.jpg" alt="Our Menu Showcase 2" class="w-full h-64 object-cover">
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <p class="text-xs text-pink-600 font-bold uppercase tracking-widest mb-1">Mini Cones &amp; Ice Cream Towers</p>
+                        <p class="text-sm text-gray-600">Mini Cones: Oreo (R16), Choc-Chip (R14), Bubblegum (R14), Simply Vanilla (R14). Towers: Oreo (R45), Choc-Chip (R45), Bluepink (R40), Simply Vanilla (R40).</p>
+                    </div>
+                </div>
+                <div class="bg-pink-50 rounded-lg overflow-hidden border border-gray-100 flex flex-col searchable-item">
+                    <img src="image04.jpg" alt="Our Menu Showcase 3" class="w-full h-64 object-cover">
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <p class="text-xs text-pink-600 font-bold uppercase tracking-widest mb-1">Ice Cream Cups &amp; Unicones</p>
+                        <p class="text-sm text-gray-600">Cups: The Real Oreo (R75), Choc-Chip (R70), Simply Vanilla (R70), Yummy Bubblegum (R70). Unicones: Oreo (R55), Choc-Chip For Real / Fairy Dairy Vanilla (R50), Yummy Bubblegum (R55).</p>
+                    </div>
+                </div>
+                <div class="bg-pink-50 rounded-lg overflow-hidden border border-gray-100 flex flex-col searchable-item">
+                    <img src="image05.jpg" alt="Our Menu Showcase 4" class="w-full h-64 object-cover">
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <p class="text-xs text-pink-600 font-bold uppercase tracking-widest mb-1">Creamy Tubs &amp; Milkshakes</p>
+                        <p class="text-sm text-gray-600">Tubs: The Greatest Oreo (R95), Choc-Alot For Real / Fairy Dairy Vanilla (R90), Yummy Bubblegum (R90). Milkshakes: Just Vanilla / Oreo (R55), Yummy Bubblegum (R60).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
+            <h2 class="text-xl font-semibold mb-6 serif-font">Flavours We Have To Offer</h2>
+            <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1">
+                <div class="aspect-square" style="background-color: #E2725B;"></div>
+                <div class="aspect-square" style="background-color: #D21F3C;"></div>
+                <div class="aspect-square" style="background-color: #FF69B4;"></div>
+                <div class="aspect-square" style="background-color: #FFB6C1;"></div>
+                <div class="aspect-square" style="background-color: #E0115F;"></div>
+                <div class="aspect-square" style="background-color: #DA70D6;"></div>
+                <div class="aspect-square" style="background-color: #8A2BE2;"></div>
+                <div class="aspect-square" style="background-color: #98FF98;"></div>
+                <div class="aspect-square" style="background-color: #008080;"></div>
+                <div class="aspect-square" style="background-color: #4682B4;"></div>
+                <div class="aspect-square" style="background-color: #FFFDD0;"></div>
+                <div class="aspect-square" style="background-color: #C0C0C0;"></div>
+                <div class="aspect-square" style="background-color: #F4A460;"></div>
+                <div class="aspect-square" style="background-color: #8B0000;"></div>
+                <div class="aspect-square" style="background-color: #C71585;"></div>
+                <div class="aspect-square" style="background-color: #FFC0CB;"></div>
+                <div class="aspect-square" style="background-color: #FF1493;"></div>
+                <div class="aspect-square" style="background-color: #BA55D3;"></div>
+                <div class="aspect-square" style="background-color: #4B0082;"></div>
+                <div class="aspect-square" style="background-color: #AFEEEE;"></div>
+                <div class="aspect-square" style="background-color: #20B2AA;"></div>
+                <div class="aspect-square" style="background-color: #B0C4DE;"></div>
+                <div class="aspect-square" style="background-color: #F5F5DC;"></div>
+                <div class="aspect-square" style="background-color: #E6E6FA;"></div>
+            </div>
+            <div class="text-center mt-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Oreo, Choc-Chip, Choc-Alot For Real, Fairy Dairy Vanilla, Simply Vanilla, Bubblegum &amp; Bluepink</p>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
+            <h2 class="text-2xl font-light serif-font mb-2">Birthday Offer &amp; Favourite Formats</h2>
+            <p class="text-gray-500 text-sm mb-6">Free cupcake or milkshake on your birthday with an ID card and a preorder made two days before your birthday.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="space-y-2 searchable-item">
+                    <img src="image06.jpg" alt="Art Showcase 1" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm">Ice Cream Towers</h4>
+                </div>
+                <div class="space-y-2 searchable-item">
+                    <img src="image07.jpg" alt="Art Showcase 2" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm">Unicones</h4>
+                </div>
+                <div class="space-y-2 searchable-item">
+                    <img src="image08.jpg" alt="Art Showcase 3" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm">Creamy Tubs</h4>
+                </div>
+                <div class="space-y-2 searchable-item">
+                    <img src="image09.jpg" alt="Art Showcase 4" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm">Milkshakes</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking-section" class="py-12 px-6 max-w-3xl mx-auto border-t border-gray-100">
+            <div class="flex justify-center space-x-4 mb-6">
+                <button onclick="openModal('policyModal')" style="background-color: #d75aed;" class="text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full font-semibold hover:opacity-90 transition cursor-pointer">
+                    Policy
+                </button>
+                <button onclick="openModal('priceListModal')" style="background-color: #d75aed;" class="text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full font-semibold hover:opacity-90 transition cursor-pointer">
+                    Price List
+                </button>
+            </div>
+            <div class="bg-pink-50 p-8 rounded-xl border border-gray-200 shadow-xs">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-semibold serif-font mb-2">Instant Order &amp; Enquiry Panel</h2>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Select details below to generate your order or enquiry request (No urgent orders; no calls/texts after 19:00 PM)</p>
+                </div>
+                <form id="appointmentForm" class="space-y-4" onsubmit="sendAppointmentWhatsApp(event)">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Full Name</label>
+                        <input type="text" id="appt_name" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Contact Number</label>
+                        <input type="tel" id="appt_phone" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Menu Item / Enquiry Type</label>
+                        <select id="appt_type" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                            <option value="">-- Choose Menu Item or Enquiry --</option>
+                            <option value="Mini Cone - Oreo (R16)">Mini Cone - Oreo (R16)</option>
+                            <option value="Mini Cone - Choc-Chip / Bubblegum / Simply Vanilla (R14)">Mini Cone - Choc-Chip / Bubblegum / Simply Vanilla (R14)</option>
+                            <option value="Ice Cream Tower - Oreo / Choc-Chip (R45)">Ice Cream Tower - Oreo / Choc-Chip (R45)</option>
+                            <option value="Ice Cream Tower - Bluepink / Simply Vanilla (R40)">Ice Cream Tower - Bluepink / Simply Vanilla (R40)</option>
+                            <option value="Ice Cream Cup - The Real Oreo (R75)">Ice Cream Cup - The Real Oreo (R75)</option>
+                            <option value="Ice Cream Cup - Choc-Chip / Simply Vanilla / Yummy Bubblegum (R70)">Ice Cream Cup - Choc-Chip / Simply Vanilla / Yummy Bubblegum (R70)</option>
+                            <option value="Unicone - Oreo / Yummy Bubblegum (R55)">Unicone - Oreo / Yummy Bubblegum (R55)</option>
+                            <option value="Unicone - Choc-Chip For Real / Fairy Dairy Vanilla (R50)">Unicone - Choc-Chip For Real / Fairy Dairy Vanilla (R50)</option>
+                            <option value="Creamy Tub - The Greatest Oreo (R95)">Creamy Tub - The Greatest Oreo (R95)</option>
+                            <option value="Creamy Tub - Choc-Alot For Real / Fairy Dairy Vanilla / Yummy Bubblegum (R90)">Creamy Tub - Choc-Alot For Real / Fairy Dairy Vanilla / Yummy Bubblegum (R90)</option>
+                            <option value="Milkshake - Just Vanilla / Oreo (R55) or Yummy Bubblegum (R60)">Milkshake - Just Vanilla / Oreo (R55) or Yummy Bubblegum (R60)</option>
+                            <option value="Birthday Preorder (2 Days Ahead + ID Card)">Birthday Preorder (2 Days Ahead + ID Card)</option>
+                            <option value="General Enquiry / Experience Feedback">General Enquiry / Experience Feedback</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Preferred Day and Time Note</label>
+                        <input type="text" id="appt_time" placeholder="e.g. Before 19:00 PM (8–10 min prep; no urgent orders)" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                    </div>
+                    <button type="submit" class="w-full bg-black text-white text-xs uppercase tracking-widest py-3 rounded hover:bg-gray-800 transition font-semibold">
+                        submit
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <section class="py-12 px-6 max-w-7xl mx-auto border-t border-gray-100">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-light serif-font mb-2">Social Spotlight</h2>
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Follow Creamy Creations on Instagram</p>
+                <div class="flex items-center space-x-4 mt-2">
+                    <a href="https://www.instagram.com/creamycreationsbysihle/" target="_blank" class="inline-block">
+                        <div class="group relative inline-block">
+                          <button class="focus:outline-none cursor-pointer">
+                            <svg
+                              viewBox="0 0 16 16"
+                              class="bi bi-instagram transform transition-transform duration-300 hover:scale-125 hover:text-pink-600"
+                              fill="currentColor"
+                              height="40"
+                              width="40"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                              ></path>
+                            </svg>
+                          </button>
+                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">Instagram</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@karabobeautyy" target="_blank" class="inline-block">
+                        <div class="group relative inline-block">
+                          <button class="focus:outline-none cursor-pointer">
+                            <svg
+                              viewBox="0 0 16 16"
+                              class="bi bi-tiktok transform transition-transform duration-300 hover:scale-125 hover:text-black"
+                              fill="currentColor"
+                              height="40"
+                              width="40"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5c.28 0 .546.023.806.067V8.14A3 3 0 1 0 8 11V0z"
+                              ></path>
+                            </svg>
+                          </button>
+                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">TikTok</span>
+                        </div>
+                    </a>
+
+                    <a href="tel:0699054624" class="inline-block">
+                        <div class="group relative inline-block">
+                          <button class="focus:outline-none cursor-pointer">
+                            <svg
+                              viewBox="0 0 16 16"
+                              class="bi bi-whatsapp transform transition-transform duration-300 hover:scale-125 hover:text-green-600"
+                              fill="currentColor"
+                              height="40"
+                              width="40"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.629.776-.114.133-.23.149-.427.05-.197-.099-.832-.307-1.586-.98-.588-.524-.986-1.172-1.101-1.37-.116-.198-.012-.304.087-.403.088-.088.197-.23.296-.346.1-.115.133-.198.198-.33.065-.133.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.17-.477 1.338-.94.166-.462.166-.857.115-.94-.05-.083-.182-.133-.38-.232z"
+                              ></path>
+                            </svg>
+                          </button>
+                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">Call / Contact</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-2 grid grid-cols-3 gap-2">
+                <img src="image12.jpg" alt="Spotlight Content 1" class="w-full aspect-square object-cover rounded">
+                <img src="image13.jpg" alt="Spotlight Content 2" class="w-full aspect-square object-cover rounded">
+                <img src="image14.jpg" alt="Spotlight Content 3" class="w-full aspect-square object-cover rounded">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-pink-200 py-12 px-6 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-3 serif-font">Our Location</h3>
+                    <p class="text-sm text-gray-700">
+                        Mhluzi | Kgame Crs Ext 1 ; 3328, Middelburg, Mpumalanga, South Africa
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-3 serif-font">Working Hours &amp; Communication</h3>
+                    <p class="text-sm text-gray-700">
+                        No calls or texts answered after 19:00 PM; please respect business working hours and communicate respectfully. Exact daily operating days and opening/closing hours to be confirmed.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-3 serif-font">Order Guidelines &amp; Birthday Offer</h3>
+                    <ul class="text-sm text-gray-700 space-y-1.5">
+                        <li><span class="font-semibold">Preparation Time:</span> Takes approximately 8–10 minutes to make an order.</li>
+                        <li><span class="font-semibold">Urgent Orders:</span> No urgent orders are accepted.</li>
+                        <li><span class="font-semibold">Menu Reading:</span> Please do not be hasty when reading the menu and read with understanding.</li>
+                        <li><span class="font-semibold">Birthday Offer:</span> Free cupcake or milkshake on your birthday when bringing an ID card, provided you preorder two days before your birthday.</li>
+                        <li><span class="font-semibold">Feedback:</span> Customers are encouraged to share feedback on their experience with Creamy Creations.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider mb-2 serif-font">Orders &amp; Enquiries</h3>
+                    <p class="text-sm font-semibold text-rose-600"><a href="tel:0699054624" class="hover:underline">Phone: 069 905 4624</a></p>
+                </div>
+            </div>
+            <div class="w-full h-64 md:h-full min-h-[280px] rounded-lg overflow-hidden shadow-xs border border-gray-200">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Kgame%20Crs%20Ext%201%20Mhluzi%20Middelburg%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-pink-100 border-t border-gray-200 py-12 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="font-bold text-sm uppercase tracking-wider mb-4">Contact Gateway</h3>
+                <p class="text-xs text-gray-600 mb-2">For orders, preorders, enquiries, and experience feedback, contact Creamy Creations (no calls or texts after 19:00 PM):</p>
+                <p class="text-sm font-semibold text-gray-800 mb-4"><a href="tel:0699054624" class="hover:underline">069 905 4624</a></p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 col-span-2 md:pl-12">
+                <div>
+                    <h4 class="font-semibold text-xs uppercase mb-3">Creamy Creations</h4>
+                    <ul class="text-xs text-gray-500 space-y-2">
+                        <li><a href="https://www.instagram.com/creamycreationsbysihle/" target="_blank" class="hover:underline">Instagram (@creamycreationsbysihle / creamycreationsbysihlee)</a></li>
+                        <li><a href="tel:0699054624" class="hover:underline">Orders &amp; Enquiries: 069 905 4624</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-xs uppercase mb-3">Information</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Mhluzi | Kgame Crs Ext 1 ; 3328, Middelburg, South Africa.<br>
+                        Approx. 8–10 min prep time. No urgent orders.
+                        No calls or texts after 19:00 PM.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center mt-12 pt-6 border-t border-gray-200 text-xs text-gray-400">
+            <div>© 2026 Creamy Creations. All rights reserved.</div>
+            <div class="mt-2 sm:mt-0 tracking-wider text-xxs uppercase">
+                Developed by <a href="https://palexdigital.pages.dev/" target="_blank" class="underline text-gray-600 hover:text-black font-semibold">PALEXDIGITAL</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="bg-black text-white text-center py-8 overflow-hidden select-none">
+        <span class="text-5xl md:text-[8rem] font-bold tracking-widest serif-font opacity-90 block leading-none uppercase">CREAMY CREATIONS</span>
+    </div>
+
+    <div id="policyModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full bg-white rounded-lg overflow-hidden shadow-2xl">
+            <button onclick="closeModal('policyModal')" class="absolute top-2 right-2 bg-black text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg cursor-pointer z-10">×</button>
+            <img src="policy.jpg" alt="Policy" class="w-full max-h-[85vh] object-contain mx-auto">
+        </div>
+    </div>
+
+    <div id="priceListModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full bg-white rounded-lg overflow-hidden shadow-2xl">
+            <button onclick="closeModal('priceListModal')" class="absolute top-2 right-2 bg-black text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg cursor-pointer z-10">×</button>
+            <img src="pricelist.jpg" alt="Price List" class="w-full max-h-[85vh] object-contain mx-auto">
+        </div>
+    </div>
+
+    <script>
+        // BACKGROUND ROTATION LOGIC FOR THE 3 HERO MP4 CHANNELS
+        const videos = document.querySelectorAll('.video-bg');
+        let currentVideoIndex = 0;
+
+        function rotateVideos() {
+            if(videos.length > 0) {
+                videos[currentVideoIndex].classList.remove('active');
+                currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+                videos[currentVideoIndex].classList.add('active');
+            }
+        }
+        setInterval(rotateVideos, 5000);
+
+        // NAVIGATION VIEW SWITCHER SYSTEM
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active-view');
+            });
+            document.getElementById(pageId + '-view').classList.add('active-view');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // INTELLIGENT ROUTER FUNCTION FOR BOOK APPOINTMENT BUTTONS
+        function navigateToBooking() {
+            // Ensure we are viewing the home view panel where the Instant Booking Panel component lives
+            switchPage('home');
+            // Execute seamless window viewport scrolling down to the panel element ID target
+            setTimeout(() => {
+                const element = document.getElementById('booking-section');
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 50);
+        }
+
+        // MODAL DISPLAY LOGIC FOR POLICY AND PRICE LIST
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // WHATSAPP APPOINTMENT PROCESSING
+        function sendAppointmentWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('appt_name').value;
+            const phone = document.getElementById('appt_phone').value;
+            const type = document.getElementById('appt_type').value;
+            const time = document.getElementById('appt_time').value;
+            const message = `Hello Creamy Creations, my name is ${name} (${phone}).\nI would like to place an order / enquiry for: ${type}. Preferred day/time: ${time}.`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/27699054624?text=${encodedMessage}`, '_blank');
+        }
+
+        // FULLY FUNCTIONAL SEARCH SYSTEM
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                executeSearch();
+            }
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) {
+                document.querySelectorAll('.searchable-item').forEach(el => el.style.display = '');
+                return;
+            }
+
+            let foundCount = 0;
+            const searchableItems = document.querySelectorAll('.searchable-item');
+            
+            searchableItems.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                const imgAlt = item.querySelector('img')?.alt.toLowerCase() || '';
+                
+                if (text.includes(query) || imgAlt.includes(query)) {
+                    item.style.display = '';
+                    foundCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            const servicesSection = document.getElementById('services-section');
+            if (servicesSection) {
+                servicesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</body>
+</html>

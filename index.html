@@ -13,7 +13,7 @@
         body {
             font-family: 'Inter', sans-serif;
             background-color: #ffffff;
-            color: #0b0b0b;
+            color: #14110f;
         }
         .serif-font {
             font-family: 'Playfair Display', serif;
@@ -36,37 +36,52 @@
         /* Page views management */
         .page-view { display: none; }
         .page-view.active-view { display: block; }
-        /* Refined gold accents */
+        /* Refined warm beauty-studio hero & gold accents */
+        .hero-warm-surface {
+            background: linear-gradient(125deg, rgba(251, 246, 236, 0.94) 0%, rgba(244, 233, 212, 0.90) 52%, rgba(44, 33, 25, 0.84) 100%);
+        }
+        .hero-logo-frame {
+            background: radial-gradient(circle at center, rgba(255, 252, 246, 0.95) 0%, rgba(235, 214, 168, 0.45) 100%);
+            box-shadow: 0 20px 45px -15px rgba(27, 21, 18, 0.28), 0 0 0 1px rgba(184, 141, 54, 0.35);
+        }
         .gold-accent {
-            color: #b88d36;
+            color: #9e7322;
         }
         .gold-border {
             border-color: #d4af5a;
         }
         .gold-btn {
-            background-color: #c59b3c;
+            background-color: #b88d36;
             color: #ffffff;
         }
         .gold-btn:hover {
-            background-color: #ab832c;
+            background-color: #9b7426;
+        }
+        .media-card-hover {
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .media-card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px -12px rgba(20, 17, 15, 0.16);
+            border-color: rgba(184, 141, 54, 0.75);
         }
     </style>
 </head>
 <body class="bg-white text-neutral-950 overflow-x-hidden antialiased selection:bg-[#d4af5a]/25 selection:text-black">
 
     <header class="border-b border-[#d4af5a]/40 py-5 px-6 md:px-10 flex flex-wrap justify-between items-center gap-4 sticky top-0 bg-white/95 backdrop-blur-xs z-50">
-        <div class="text-xl md:text-2xl font-bold tracking-widest serif-font uppercase cursor-pointer text-black flex items-center gap-2.5" onclick="switchPage('home')">
-            <span class="w-2 h-2 rounded-full bg-[#c59b3c] inline-block"></span>
+        <div class="text-xl md:text-2xl font-bold tracking-widest serif-font uppercase cursor-pointer text-[#14110f] flex items-center gap-2.5" onclick="switchPage('home')">
+            <span class="w-2 h-2 rounded-full bg-[#b88d36] inline-block"></span>
             <span>Lumorah Studio</span>
         </div>
         <nav class="flex items-center space-x-6 md:space-x-8 text-xs md:text-sm font-medium tracking-wide text-neutral-900">
-            <span class="cursor-pointer hover:text-[#b88d36] transition py-1" onclick="switchPage('home')">Home</span>
-            <span class="cursor-pointer hover:text-[#b88d36] transition py-1" onclick="navigateToBooking()">Order / Enquire</span>
+            <span class="cursor-pointer hover:text-[#9e7322] transition py-1" onclick="switchPage('home')">Home</span>
+            <span class="cursor-pointer hover:text-[#9e7322] transition py-1" onclick="navigateToBooking()">Order / Enquire</span>
         </nav>
         <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
             <div class="relative flex items-center w-full sm:w-auto">
-                <input type="text" id="searchInput" onkeyup="handleSearch(event)" placeholder="Search services..." class="border border-[#d4af5a]/60 rounded-full pl-4 pr-9 py-2 text-xs focus:outline-none focus:border-[#b88d36] bg-white text-black w-full sm:w-48 md:w-56 transition">
-                <button onclick="executeSearch()" class="absolute right-3 text-neutral-600 hover:text-[#b88d36] transition cursor-pointer" aria-label="Search">
+                <input type="text" id="searchInput" onkeyup="handleSearch(event)" placeholder="Search services..." class="border border-[#d4af5a]/60 rounded-full pl-4 pr-9 py-2 text-xs focus:outline-none focus:border-[#9e7322] bg-white text-black w-full sm:w-48 md:w-56 transition">
+                <button onclick="executeSearch()" class="absolute right-3 text-neutral-600 hover:text-[#9e7322] transition cursor-pointer" aria-label="Search">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
@@ -76,7 +91,7 @@
     </header>
 
     <main id="home-view" class="page-view active-view">
-        <section class="relative py-24 md:py-32 px-6 md:px-14 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 min-h-[580px] overflow-hidden bg-black text-white border-b border-[#d4af5a]/40">
+        <section class="relative py-24 md:py-32 px-6 md:px-14 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 min-h-[580px] overflow-hidden bg-[#f7f1e5] text-[#181310] border-b border-[#d4af5a]/45">
             <video class="video-bg active" autoplay loop muted playsinline>
                 <source src="video01.mp4" type="video/mp4">
             </video>
@@ -87,58 +102,58 @@
                 <source src="video03.mp4" type="video/mp4">
             </video>
 
-            <div class="absolute inset-0 bg-black/60 z-10"></div>
+            <div class="absolute inset-0 hero-warm-surface z-10"></div>
 
-            <div class="max-w-2xl space-y-7 relative z-20 text-center lg:text-left">
-                <p class="text-xs uppercase tracking-[0.25em] text-[#e2be6a] font-semibold">Lumorah Studio &bull; Midrand</p>
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-light serif-font leading-tight text-white">
-                    Where Beauty Meets Glow<br><span class="italic text-[#e2be6a]">in Midrand</span>
+            <div class="max-w-2xl space-y-7 relative z-20 text-center lg:text-left bg-[#fcf9f3]/80 lg:bg-transparent p-6 sm:p-8 lg:p-0 rounded-2xl lg:rounded-none backdrop-blur-2xs lg:backdrop-blur-none">
+                <p class="text-xs uppercase tracking-[0.25em] text-[#8c6318] font-semibold">Lumorah Studio &bull; Midrand</p>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-light serif-font leading-tight text-[#16120f]">
+                    Where Beauty Meets Glow<br><span class="italic text-[#8c6318]">in Midrand</span>
                 </h1>
-                <p class="text-neutral-200 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p class="text-[#2c241f] text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
                     Braids, wigs, restorative hair treatments, lashes, and combo packages — welcoming both bookings and walk-ins at WorkPods Midrand.
                 </p>
                 <div class="space-y-5 pt-2">
                     <div class="flex justify-center lg:justify-start">
-                        <button onclick="navigateToBooking()" class="gold-btn text-xs uppercase tracking-widest px-8 py-3.5 rounded-full transition font-semibold shadow-md cursor-pointer">
+                        <button onclick="navigateToBooking()" class="gold-btn text-xs uppercase tracking-widest px-8 py-3.5 rounded-full transition font-semibold shadow-sm cursor-pointer">
                             Book / Enquire Now
                         </button>
                     </div>
-                    <p class="text-xs sm:text-sm tracking-wider font-medium text-neutral-100">
-                        Contact for bookings &amp; enquiries: <a href="tel:0767844505" class="underline decoration-[#d4af5a] text-[#e2be6a] hover:text-white transition font-semibold">076 784 4505</a>
+                    <p class="text-xs sm:text-sm tracking-wider font-medium text-[#1e1815]">
+                        Contact for bookings &amp; enquiries: <a href="tel:0767844505" class="underline decoration-[#9e7322] text-[#7f5913] hover:text-[#16120f] transition font-semibold">076 784 4505</a>
                     </p>
                 </div>
             </div>
             <div class="w-full lg:w-5/12 flex justify-center relative z-20">
-                <div class="p-2 rounded-full border border-[#d4af5a]/70 bg-black/50 shadow-2xl">
-                    <img src="logo.jpg" alt="Lumorah Studio Logo" class="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover rounded-full border border-[#d4af5a]/40">
+                <div class="hero-logo-frame p-3 sm:p-4 rounded-full border border-[#c89d42]/60">
+                    <img src="logo.jpg" alt="Lumorah Studio Logo" class="w-56 h-56 sm:w-68 sm:h-68 md:w-76 md:h-76 object-cover rounded-full border border-[#d4af5a]/50">
                 </div>
             </div>
         </section>
 
-        <section id="services-section" class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto">
+        <section id="services-section" class="py-20 md:py-28 px-6 md:px-10 max-w-7xl mx-auto">
             <div class="mb-12 pb-6 border-b border-[#d4af5a]/35 max-w-3xl">
                 <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold mb-2">Service Menu</p>
-                <h2 class="text-3xl md:text-4xl font-light serif-font text-black mb-3">Our Services and Pricing</h2>
-                <p class="text-neutral-600 text-sm md:text-base leading-relaxed">
+                <h2 class="text-3xl md:text-4xl font-light serif-font text-[#14110f] mb-3">Our Services and Pricing</h2>
+                <p class="text-neutral-700 text-sm md:text-base leading-relaxed">
                     Healthy Hair Happy You — braids, wigs, treatments, lashes, and the Lumora Combo.
                 </p>
             </div>
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-                <div class="bg-black text-white p-6 flex flex-col justify-between rounded-xl border border-[#d4af5a]/50 min-h-[420px] shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 items-stretch">
+                <div class="bg-[#fbf7ef] text-[#14110f] p-6 flex flex-col justify-between rounded-xl border border-[#d4af5a]/55 shadow-xs media-card-hover">
                     <div class="space-y-3 mb-6">
-                        <span class="text-[11px] uppercase tracking-widest text-[#e2be6a] font-semibold block">Midrand Studio</span>
-                        <h3 class="font-semibold text-xl leading-snug serif-font text-white">Braids, Wigs, Hair Treatments &amp; Lashes in Midrand.</h3>
+                        <span class="text-[11px] uppercase tracking-widest gold-accent font-semibold block">Midrand Studio</span>
+                        <h3 class="font-semibold text-xl leading-snug serif-font text-[#14110f]">Braids, Wigs, Hair Treatments &amp; Lashes in Midrand.</h3>
                     </div>
-                    <img src="image02.jpg" alt="Our Services Showcase 1" class="w-full h-56 object-cover rounded-lg border border-[#d4af5a]/30 searchable-item">
+                    <img src="image02.jpg" alt="Our Services Showcase 1" class="w-full h-56 object-cover rounded-lg border border-[#d4af5a]/40 searchable-item">
                 </div>
 
-                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs searchable-item">
-                    <img src="image03.jpg" alt="Our Services Showcase 2" class="w-full h-60 object-cover border-b border-[#d4af5a]/25">
-                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs media-card-hover searchable-item">
+                    <img src="image03.jpg" alt="Our Services Showcase 2" class="w-full h-56 object-cover border-b border-[#d4af5a]/30">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-3">Knotless, Cornrows &amp; Tribal Braids</p>
-                            <ul class="list-disc pl-5 text-sm text-neutral-700 leading-relaxed space-y-1">
+                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-3.5 pb-2 border-b border-[#d4af5a]/25">Knotless, Cornrows &amp; Tribal Braids</p>
+                            <ul class="list-disc pl-5 text-sm text-neutral-800 leading-relaxed space-y-1.5">
                                 <li>Bra-Length Knotless</li>
                                 <li>Knotless Braids</li>
                                 <li>Bra-Length Boho</li>
@@ -160,12 +175,12 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs searchable-item">
-                    <img src="image04.jpg" alt="Our Services Showcase 3" class="w-full h-60 object-cover border-b border-[#d4af5a]/25">
-                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs media-card-hover searchable-item">
+                    <img src="image04.jpg" alt="Our Services Showcase 3" class="w-full h-56 object-cover border-b border-[#d4af5a]/30">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-3">Wigs &amp; Hair Treatments</p>
-                            <ul class="list-disc pl-5 text-sm text-neutral-700 leading-relaxed space-y-1">
+                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-3.5 pb-2 border-b border-[#d4af5a]/25">Wigs &amp; Hair Treatments</p>
+                            <ul class="list-disc pl-5 text-sm text-neutral-800 leading-relaxed space-y-1.5">
                                 <li>Customization</li>
                                 <li>Wig Styling</li>
                                 <li>Wig Installation</li>
@@ -178,12 +193,12 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs searchable-item">
-                    <img src="image05.jpg" alt="Our Services Showcase 4" class="w-full h-60 object-cover border-b border-[#d4af5a]/25">
-                    <div class="p-6 flex-grow flex flex-col justify-between space-y-3">
+                <div class="bg-white rounded-xl overflow-hidden border border-[#d4af5a]/45 flex flex-col shadow-xs media-card-hover searchable-item">
+                    <img src="image05.jpg" alt="Our Services Showcase 4" class="w-full h-56 object-cover border-b border-[#d4af5a]/30">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-3">Lashes &amp; Lumora Combo</p>
-                            <ul class="list-disc pl-5 text-sm text-neutral-700 leading-relaxed space-y-1">
+                            <p class="text-xs gold-accent font-bold uppercase tracking-widest mb-3.5 pb-2 border-b border-[#d4af5a]/25">Lashes &amp; Lumora Combo</p>
+                            <ul class="list-disc pl-5 text-sm text-neutral-800 leading-relaxed space-y-1.5">
                                 <li>Clusters</li>
                                 <li>Clusters Volume</li>
                                 <li>Classic Set / Refill</li>
@@ -197,73 +212,85 @@
             </div>
         </section>
 
-        <section class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <img src="image02.jpg" alt="Gallery Image 1" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image03.jpg" alt="Gallery Image 2" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image04.jpg" alt="Gallery Image 3" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image05.jpg" alt="Gallery Image 4" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image06.jpg" alt="Gallery Image 5" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image07.jpg" alt="Gallery Image 6" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
+        <section class="py-16 md:py-22 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35 bg-[#fcfaf5]">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5">
+                <div class="sm:col-span-2 lg:col-span-2 overflow-hidden rounded-2xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image02.jpg" alt="Gallery Image 1" class="w-full h-64 sm:h-72 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image03.jpg" alt="Gallery Image 2" class="w-full h-64 sm:h-72 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image04.jpg" alt="Gallery Image 3" class="w-full h-64 sm:h-72 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image05.jpg" alt="Gallery Image 4" class="w-full h-64 sm:h-72 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image06.jpg" alt="Gallery Image 5" class="w-full h-64 sm:h-72 object-cover">
+                </div>
+                <div class="col-span-2 sm:col-span-3 lg:col-span-2 overflow-hidden rounded-2xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image07.jpg" alt="Gallery Image 6" class="w-full h-56 sm:h-60 object-cover">
+                </div>
             </div>
         </section>
 
-        <section class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
-            <div class="mb-10 max-w-3xl">
+        <section class="py-20 md:py-28 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
+            <div class="mb-12 max-w-3xl">
                 <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold mb-2">Highlights</p>
-                <h2 class="text-3xl md:text-4xl font-light serif-font text-black mb-3">Combos, Specials &amp; Core Categories</h2>
-                <p class="text-neutral-600 text-sm md:text-base leading-relaxed">
+                <h2 class="text-3xl md:text-4xl font-light serif-font text-[#14110f] mb-3">Combos, Specials &amp; Core Categories</h2>
+                <p class="text-neutral-700 text-sm md:text-base leading-relaxed">
                     Lumora Combo (R700) featuring classic individual lashes, plain small nails in any shape, and a pedicure, plus walk-ins and bookings welcome.
                 </p>
             </div>
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
-                    <img src="image06.jpg" alt="Art Showcase 1" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Braids &amp; Twists</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <div class="space-y-3.5 p-3.5 bg-white rounded-2xl border border-[#d4af5a]/45 shadow-xs media-card-hover searchable-item">
+                    <img src="image06.jpg" alt="Art Showcase 1" class="aspect-[4/5] w-full object-cover rounded-xl">
+                    <h4 class="font-semibold text-sm text-[#14110f] px-1.5 pb-1 tracking-wide">Braids &amp; Twists</h4>
                 </div>
-                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
-                    <img src="image07.jpg" alt="Art Showcase 2" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Wigs &amp; Installations</h4>
+                <div class="space-y-3.5 p-3.5 bg-white rounded-2xl border border-[#d4af5a]/45 shadow-xs media-card-hover searchable-item">
+                    <img src="image07.jpg" alt="Art Showcase 2" class="aspect-square w-full object-cover rounded-xl">
+                    <h4 class="font-semibold text-sm text-[#14110f] px-1.5 pb-1 tracking-wide">Wigs &amp; Installations</h4>
                 </div>
-                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
-                    <img src="image08.jpg" alt="Art Showcase 3" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Hair Treatments</h4>
+                <div class="space-y-3.5 p-3.5 bg-white rounded-2xl border border-[#d4af5a]/45 shadow-xs media-card-hover searchable-item">
+                    <img src="image08.jpg" alt="Art Showcase 3" class="aspect-[4/5] w-full object-cover rounded-xl">
+                    <h4 class="font-semibold text-sm text-[#14110f] px-1.5 pb-1 tracking-wide">Hair Treatments</h4>
                 </div>
-                <div class="space-y-3 p-3 bg-white rounded-xl border border-[#d4af5a]/40 searchable-item">
-                    <img src="image09.jpg" alt="Art Showcase 4" class="aspect-square w-full object-cover rounded-lg">
-                    <h4 class="font-semibold text-sm text-black px-1 pb-1">Lashes &amp; Lumora Combo</h4>
+                <div class="space-y-3.5 p-3.5 bg-white rounded-2xl border border-[#d4af5a]/45 shadow-xs media-card-hover searchable-item">
+                    <img src="image09.jpg" alt="Art Showcase 4" class="aspect-square w-full object-cover rounded-xl">
+                    <h4 class="font-semibold text-sm text-[#14110f] px-1.5 pb-1 tracking-wide">Lashes &amp; Lumora Combo</h4>
                 </div>
             </div>
         </section>
 
-        <section id="booking-section" class="py-20 md:py-24 px-6 max-w-3xl mx-auto border-t border-[#d4af5a]/35">
-            <div class="flex flex-wrap justify-center gap-4 mb-8">
+        <section id="booking-section" class="py-20 md:py-28 px-6 max-w-3xl mx-auto border-t border-[#d4af5a]/35">
+            <div class="flex flex-wrap justify-center gap-4 mb-9">
                 <button onclick="openModal('policyModal')" class="gold-btn text-xs uppercase tracking-widest px-7 py-3.5 rounded-full font-semibold transition cursor-pointer shadow-xs">
                     Policy
                 </button>
-                <button onclick="openModal('priceListModal')" class="bg-black text-white border border-[#d4af5a] hover:bg-neutral-900 text-xs uppercase tracking-widest px-7 py-3.5 rounded-full font-semibold transition cursor-pointer shadow-xs">
+                <button onclick="openModal('priceListModal')" class="bg-[#181412] text-white border border-[#d4af5a] hover:bg-[#2a231f] text-xs uppercase tracking-widest px-7 py-3.5 rounded-full font-semibold transition cursor-pointer shadow-xs">
                     Price List
                 </button>
             </div>
-            <div class="bg-white p-8 sm:p-10 rounded-2xl border border-[#d4af5a]/60 shadow-sm">
+            <div class="bg-[#fcfaf5] p-8 sm:p-11 rounded-2xl border border-[#d4af5a]/60 shadow-md">
                 <div class="text-center mb-8 space-y-2">
                     <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold">Reservations &amp; Walk-Ins</p>
-                    <h2 class="text-2xl sm:text-3xl font-semibold serif-font text-black">Instant Booking &amp; Enquiry Panel</h2>
-                    <p class="text-xs uppercase tracking-wider text-neutral-600 leading-relaxed">Select details below to generate your booking or enquiry request (Walk-ins &amp; bookings welcome)</p>
+                    <h2 class="text-2xl sm:text-3xl font-semibold serif-font text-[#14110f]">Instant Booking &amp; Enquiry Panel</h2>
+                    <p class="text-xs uppercase tracking-wider text-neutral-700 leading-relaxed">Select details below to generate your booking or enquiry request (Walk-ins &amp; bookings welcome)</p>
                 </div>
                 <form id="appointmentForm" class="space-y-5" onsubmit="sendAppointmentWhatsApp(event)">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Your Full Name</label>
-                        <input type="text" id="appt_name" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-[#14110f]">Your Full Name</label>
+                        <input type="text" id="appt_name" required class="w-full border border-[#d4af5a]/65 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#9e7322] bg-white text-[#14110f] transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Your Contact Number</label>
-                        <input type="tel" id="appt_phone" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-[#14110f]">Your Contact Number</label>
+                        <input type="tel" id="appt_phone" required class="w-full border border-[#d4af5a]/65 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#9e7322] bg-white text-[#14110f] transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Service / Combo / Enquiry Type</label>
-                        <select id="appt_type" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-[#14110f]">Service / Combo / Enquiry Type</label>
+                        <select id="appt_type" required class="w-full border border-[#d4af5a]/65 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#9e7322] bg-white text-[#14110f] transition">
                             <option value="">-- Choose Service, Combo or Enquiry --</option>
                             <option value="Knotless Braids (R750)">Knotless Braids (R750)</option>
                             <option value="Knotless Boho (R850)">Knotless Boho (R850)</option>
@@ -297,8 +324,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-black">Preferred Day, Time or Walk-In Note</label>
-                        <input type="text" id="appt_time" placeholder="e.g. Preferred date/time or walk-in enquiry" required class="w-full border border-[#d4af5a]/60 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#b88d36] bg-white text-black transition">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-2 text-[#14110f]">Preferred Day, Time or Walk-In Note</label>
+                        <input type="text" id="appt_time" placeholder="e.g. Preferred date/time or walk-in enquiry" required class="w-full border border-[#d4af5a]/65 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#9e7322] bg-white text-[#14110f] transition">
                     </div>
                     <div class="pt-2">
                         <button type="submit" class="w-full gold-btn text-xs uppercase tracking-widest py-4 rounded-lg transition font-semibold shadow-xs cursor-pointer">
@@ -310,16 +337,16 @@
         </section>
     </main>
 
-    <section class="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
+    <section class="py-20 md:py-28 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#d4af5a]/35">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
             <div class="space-y-4">
                 <p class="text-xs uppercase tracking-[0.2em] gold-accent font-semibold">Community</p>
-                <h2 class="text-3xl md:text-4xl font-light serif-font text-black">Social Spotlight</h2>
-                <p class="text-xs uppercase tracking-widest text-neutral-600 leading-relaxed">Follow Lumorah Studio (@lumorahstudio_sa)</p>
+                <h2 class="text-3xl md:text-4xl font-light serif-font text-[#14110f]">Social Spotlight</h2>
+                <p class="text-xs uppercase tracking-widest text-neutral-700 leading-relaxed">Follow Lumorah Studio (@lumorahstudio_sa)</p>
                 <div class="flex items-center space-x-5 pt-3">
                     <a href="https://www.instagram.com/lumorahstudio_sa/" target="_blank" class="inline-block">
                         <div class="group relative inline-block">
-                          <button class="focus:outline-none cursor-pointer text-black hover:text-[#b88d36] transition">
+                          <button class="focus:outline-none cursor-pointer text-[#14110f] hover:text-[#9e7322] transition">
                             <svg
                               viewBox="0 0 16 16"
                               class="bi bi-instagram transform transition-transform duration-300 hover:scale-110"
@@ -333,13 +360,13 @@
                               ></path>
                             </svg>
                           </button>
-                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-black border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">Instagram</span>
+                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-[#181412] border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">Instagram</span>
                         </div>
                     </a>
 
                     <a href="https://www.tiktok.com/@lumorahstudio_sa" target="_blank" class="inline-block">
                         <div class="group relative inline-block">
-                          <button class="focus:outline-none cursor-pointer text-black hover:text-[#b88d36] transition">
+                          <button class="focus:outline-none cursor-pointer text-[#14110f] hover:text-[#9e7322] transition">
                             <svg
                               viewBox="0 0 16 16"
                               class="bi bi-tiktok transform transition-transform duration-300 hover:scale-110"
@@ -353,13 +380,13 @@
                               ></path>
                             </svg>
                           </button>
-                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-black border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">TikTok</span>
+                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-[#181412] border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">TikTok</span>
                         </div>
                     </a>
 
                     <a href="tel:0767844505" class="inline-block">
                         <div class="group relative inline-block">
-                          <button class="focus:outline-none cursor-pointer text-black hover:text-[#b88d36] transition">
+                          <button class="focus:outline-none cursor-pointer text-[#14110f] hover:text-[#9e7322] transition">
                             <svg
                               viewBox="0 0 16 16"
                               class="bi bi-whatsapp transform transition-transform duration-300 hover:scale-110"
@@ -373,22 +400,28 @@
                               ></path>
                             </svg>
                           </button>
-                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-black border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">Call / Contact</span>
+                          <span class="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20 px-3 py-1.5 text-xs font-semibold text-white bg-[#181412] border border-[#d4af5a] rounded-md shadow-md transition-transform duration-200 ease-in-out scale-0 group-hover:scale-100 whitespace-nowrap">Call / Contact</span>
                         </div>
                     </a>
                 </div>
             </div>
             <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <img src="image12.jpg" alt="Spotlight Content 1" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image13.jpg" alt="Spotlight Content 2" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
-                <img src="image14.jpg" alt="Spotlight Content 3" class="w-full aspect-square object-cover rounded-xl border border-[#d4af5a]/45">
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image12.jpg" alt="Spotlight Content 1" class="w-full aspect-square object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image13.jpg" alt="Spotlight Content 2" class="w-full aspect-square object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-[#d4af5a]/45 bg-white media-card-hover">
+                    <img src="image14.jpg" alt="Spotlight Content 3" class="w-full aspect-square object-cover">
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="bg-white py-20 md:py-24 px-6 md:px-10 border-t border-[#d4af5a]/40">
+    <section class="bg-[#fcfaf5] py-20 md:py-24 px-6 md:px-10 border-t border-[#d4af5a]/40">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
-            <div class="space-y-8 bg-white p-8 rounded-2xl border border-[#d4af5a]/50">
+            <div class="space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-[#d4af5a]/50 shadow-xs">
                 <div>
                     <h3 class="font-bold text-xs uppercase tracking-widest mb-2 serif-font gold-accent">Our Location</h3>
                     <p class="text-sm text-neutral-800 leading-relaxed">
@@ -404,18 +437,18 @@
                 <div>
                     <h3 class="font-bold text-xs uppercase tracking-widest mb-3 serif-font gold-accent">About Lumorah Studio &amp; Combos</h3>
                     <ul class="text-sm text-neutral-800 space-y-2.5 leading-relaxed">
-                        <li><span class="font-semibold text-black">Brand Promise:</span> Where Beauty Meets Glow &amp; Healthy Hair Happy You.</li>
-                        <li><span class="font-semibold text-black">Services:</span> Knotless braids, cornrows, tribal braids, wig installations, styling &amp; wash/style, hair treatments, and lashes.</li>
-                        <li><span class="font-semibold text-black">Lumora Combo (R700):</span> Classic individual lashes, plain small nails in any shape, and pedicure.</li>
-                        <li><span class="font-semibold text-black">Specials:</span> Ongoing "Lumora Family" special promotional copy referenced in social materials.</li>
+                        <li><span class="font-semibold text-[#14110f]">Brand Promise:</span> Where Beauty Meets Glow &amp; Healthy Hair Happy You.</li>
+                        <li><span class="font-semibold text-[#14110f]">Services:</span> Knotless braids, cornrows, tribal braids, wig installations, styling &amp; wash/style, hair treatments, and lashes.</li>
+                        <li><span class="font-semibold text-[#14110f]">Lumora Combo (R700):</span> Classic individual lashes, plain small nails in any shape, and pedicure.</li>
+                        <li><span class="font-semibold text-[#14110f]">Specials:</span> Ongoing "Lumora Family" special promotional copy referenced in social materials.</li>
                     </ul>
                 </div>
-                <div class="pt-2 border-t border-[#d4af5a]/30">
+                <div class="pt-3 border-t border-[#d4af5a]/30">
                     <h3 class="font-bold text-xs uppercase tracking-widest mb-2 serif-font gold-accent">Bookings &amp; Enquiries</h3>
-                    <p class="text-sm font-semibold text-black"><a href="tel:0767844505" class="hover:text-[#b88d36] underline decoration-[#d4af5a] transition">Phone: 076 784 4505</a></p>
+                    <p class="text-sm font-semibold text-[#14110f]"><a href="tel:0767844505" class="hover:text-[#9e7322] underline decoration-[#d4af5a] transition">Phone: 076 784 4505</a></p>
                 </div>
             </div>
-            <div class="w-full h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden shadow-xs border border-[#d4af5a]/60">
+            <div class="w-full h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden shadow-xs border border-[#d4af5a]/60 bg-white">
                 <iframe 
                     src="https://maps.google.com/maps?q=WorkPods%20Midrand%2012%20Swart%20Drive%20President%20Park%20AH%20Midrand%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                     width="100%" 
@@ -434,14 +467,14 @@
             <div class="space-y-3">
                 <h3 class="font-bold text-xs uppercase tracking-widest gold-accent">Contact Gateway</h3>
                 <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">For bookings, walk-in enquiries, and combo requests, contact Lumorah Studio:</p>
-                <p class="text-sm font-semibold text-black pt-1"><a href="tel:0767844505" class="hover:text-[#b88d36] underline decoration-[#d4af5a] transition">076 784 4505</a></p>
+                <p class="text-sm font-semibold text-[#14110f] pt-1"><a href="tel:0767844505" class="hover:text-[#9e7322] underline decoration-[#d4af5a] transition">076 784 4505</a></p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:col-span-2 md:pl-8">
                 <div class="space-y-3">
                     <h4 class="font-semibold text-xs uppercase tracking-widest gold-accent">Lumorah Studio</h4>
                     <ul class="text-xs sm:text-sm text-neutral-700 space-y-2.5">
-                        <li><a href="https://www.instagram.com/lumorahstudio_sa/" target="_blank" class="hover:text-[#b88d36] hover:underline transition">Social Handle: @lumorahstudio_sa</a></li>
-                        <li><a href="tel:0767844505" class="hover:text-[#b88d36] hover:underline transition">Bookings &amp; Enquiries: 076 784 4505</a></li>
+                        <li><a href="https://www.instagram.com/lumorahstudio_sa/" target="_blank" class="hover:text-[#9e7322] hover:underline transition">Social Handle: @lumorahstudio_sa</a></li>
+                        <li><a href="tel:0767844505" class="hover:text-[#9e7322] hover:underline transition">Bookings &amp; Enquiries: 076 784 4505</a></li>
                     </ul>
                 </div>
                 <div class="space-y-3">
@@ -456,25 +489,25 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 mt-14 pt-8 border-t border-[#d4af5a]/35 text-xs text-neutral-600">
             <div>&copy; 2026 Lumorah Studio. All rights reserved.</div>
             <div class="tracking-wider uppercase">
-                Developed by <a href="https://palexdigital.pages.dev/" target="_blank" class="underline decoration-[#d4af5a] text-black hover:text-[#b88d36] font-semibold transition">PALEXDIGITAL</a>
+                Developed by <a href="https://palexdigital.pages.dev/" target="_blank" class="underline decoration-[#d4af5a] text-[#14110f] hover:text-[#9e7322] font-semibold transition">PALEXDIGITAL</a>
             </div>
         </div>
     </footer>
 
-    <div class="bg-black text-white text-center py-10 px-4 border-t border-[#d4af5a]/50 overflow-hidden select-none">
+    <div class="bg-[#16120f] text-white text-center py-10 px-4 border-t border-[#d4af5a]/50 overflow-hidden select-none">
         <span class="text-4xl sm:text-6xl md:text-[7.5rem] font-bold tracking-widest serif-font text-[#e2be6a] opacity-95 block leading-none uppercase">LUMORAH STUDIO</span>
     </div>
 
     <div id="policyModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
         <div class="relative max-w-3xl w-full bg-white border border-[#d4af5a] rounded-xl overflow-hidden shadow-2xl">
-            <button onclick="closeModal('policyModal')" class="absolute top-3 right-3 bg-black text-[#e2be6a] border border-[#d4af5a] rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg cursor-pointer z-10 hover:bg-neutral-900 transition">&times;</button>
+            <button onclick="closeModal('policyModal')" class="absolute top-3 right-3 bg-[#16120f] text-[#e2be6a] border border-[#d4af5a] rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg cursor-pointer z-10 hover:bg-[#2a231f] transition">&times;</button>
             <img src="policy.jpg" alt="Policy" class="w-full max-h-[85vh] object-contain mx-auto">
         </div>
     </div>
 
     <div id="priceListModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
         <div class="relative max-w-3xl w-full bg-white border border-[#d4af5a] rounded-xl overflow-hidden shadow-2xl">
-            <button onclick="closeModal('priceListModal')" class="absolute top-3 right-3 bg-black text-[#e2be6a] border border-[#d4af5a] rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg cursor-pointer z-10 hover:bg-neutral-900 transition">&times;</button>
+            <button onclick="closeModal('priceListModal')" class="absolute top-3 right-3 bg-[#16120f] text-[#e2be6a] border border-[#d4af5a] rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg cursor-pointer z-10 hover:bg-[#2a231f] transition">&times;</button>
             <img src="pricelist.jpg" alt="Price List" class="w-full max-h-[85vh] object-contain mx-auto">
         </div>
     </div>
